@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "holmes-plugin": {
+      "command": "{{PYTHON_BIN}}",
+      "args": [
+        "-B",
+        "{{INSTALL_ROOT}}/core/mcp_server.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<!-- HOLMES-PLUGIN-BOOTSTRAP:START -->
+## Holmes-Plugin Continuity — ZCode 常驻引导规则
+
+仅当当前任务是已授权的 Web/API 安全评估、Bug Bounty、SRC、灰/白盒不变量研究，或续接既有 Holmes V3/V4 Case 时适用；普通编码与通用咨询不激活，也不因附近恰好存在 Case 目录而激活。
+
+适用时，`holmes-plugin` 是整个调查任务的**唯一底层认知系统**，不是一次性手册。通用 Agent 计划、Todo 清单、工具队列与其他专项 Skill 仅提供技术能力，不得独立决定当前 Goal 或下一步 Intent；只有 Case 账本的 `Goal / 6-Band VoI Frontier / Intent` 链拥有任务状态与推进权威。
+
+- **原生 Skill 激活**：新会话首次激活时，调用 ZCode 原生 `Skill` 工具（`holmes-plugin`）或由用户以 `/holmes-plugin` 触发。用 Read/Bash 读 `SKILL.md` 不能替代原生激活，也不要每轮重复调用；若 `Skill` 不可用，须如实声明限制并显式读取 `{{INSTALL_ROOT}}/SKILL.md` 作为回退。
+- **单树同源版本锁**：已安装版本位于 `{{INSTALL_ROOT}}`；`holmes-plugin` `stdio` MCP 必须运行同一棵树的 `{{INSTALL_ROOT}}/core/mcp_server.py`（版本 `{{PLUGIN_VERSION}}`）。严禁将项目开发副本与全局 MCP 混连，遇 `VERSION_LOCK_MISMATCH` 立即停止并核查安装树。
+- **防压缩恢复协议**：聊天/压缩摘要与最新一句用户消息只是提示，永远不是 Case 状态。在首次外部目标动作前以及每次上下文压缩、重启、历史断裂或不确定状态时，必须调用 `holmes_case(action="attach")` 或 `holmes_case(action="anchor")`（带上会话最后已知 `known_revision`）；返回 `RESUME_REQUIRED` 时以返回的 `AnchorView` 与前沿为唯一权威，严禁对既有 Case 重跑 `open`/`init`。
+
+本围栏块仅作为抗压缩认知归属引导，严禁复制方法论正文；`{{INSTALL_ROOT}}/SKILL.md` 是唯一工作流与方法论权威。
+<!-- HOLMES-PLUGIN-BOOTSTRAP:END -->

@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{PYTHON_BIN}} -B \"{{INSTALL_ROOT}}/hooks/session_anchor_hook.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{PYTHON_BIN}} -B \"{{INSTALL_ROOT}}/hooks/session_anchor_hook.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|WebFetch|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{PYTHON_BIN}} -B \"{{INSTALL_ROOT}}/hooks/pre_tool_gate_hook.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

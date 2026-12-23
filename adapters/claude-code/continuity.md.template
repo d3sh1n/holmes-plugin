@@ -1,0 +1,11 @@
+# Holmes-Plugin Continuity — Claude Code Only
+
+Apply only in Claude Code when the user requests an authorized web/API security assessment, Bug Bounty, SRC, gray/white-box invariant research, or continuation of an existing Holmes V3/V4 Case. Do not activate for ordinary feature coding, generic Q&A, or merely because a Case directory exists nearby.
+
+When active, `holmes-plugin` is the **sole underlying cognitive system** for the entire investigation—not a one-turn checklist. Generic agent plans, todo lists, tool queues, and specialist skills may provide technical capabilities, but they must not independently select the active Goal or next Intent; only the Case ledger's `Goal / 6-Band VoI Frontier / Intent` chain owns task state and next-step selection.
+
+- **Native Activation**: On first activation in a session, invoke Claude Code's native `Skill` tool with `skill: "holmes-plugin"` (a user `/holmes-plugin` invocation also counts). Reading `SKILL.md` directly via Read/Bash does not substitute for native activation. Do not re-invoke every turn. If the `Skill` tool is unavailable, disclose that limitation and read `{{INSTALL_ROOT}}/SKILL.md` as an explicit fallback.
+- **Single-Tree Version Binding**: The installed release lives at `{{INSTALL_ROOT}}`; the `holmes-plugin` `stdio` MCP server MUST execute that exact tree's `{{INSTALL_ROOT}}/core/mcp_server.py` (version `{{PLUGIN_VERSION}}`). Never mix a project checkout with a global MCP server; treat `VERSION_LOCK_MISMATCH` as a hard stop.
+- **Compaction-Proof Recovery**: Chat history and compaction summaries are hints, never Case state. Before the first external target action—and immediately after compaction, resume, history gap, or any state uncertainty—call `holmes_case(action="attach")` or `holmes_case(action="anchor")` (passing `known_revision` when available). On `RESUME_REQUIRED`, obey the returned `AnchorView` and frontier strictly; never re-open/re-init an existing Case to recover.
+
+This global rule is only a compaction-resistant bootstrap; the installed `SKILL.md` is the sole methodology authority and must not be duplicated here.

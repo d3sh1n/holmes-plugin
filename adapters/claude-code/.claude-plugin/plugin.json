@@ -1,0 +1,14 @@
+{
+  "name": "holmes-plugin",
+  "version": "0.3.0",
+  "description": "Portable 4th-gen Holmes cognitive kernel, V3/V4 dual-generation event ledger, 6-Band VoI dynamic planner, and deterministic truth gates.",
+  "skills": [
+    "./SKILL.md"
+  ],
+  "agents": [
+    "./agents/holmes-worker.md",
+    "./agents/holmes-blind-judge.md"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

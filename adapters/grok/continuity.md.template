@@ -1,0 +1,11 @@
+# Holmes-Plugin Continuity Bootstrap — Grok CLI
+
+Ignore this rule unless the current task is an authorized web/API security assessment, Bug Bounty, SRC, gray/white-box invariant research, or continuation of an existing Holmes V3/V4 Case.
+
+When active, `holmes-plugin` is the **sole underlying cognitive system** for the entire investigation—not a one-turn checklist. Generic agent plans, todo lists, tool queues, and specialist skills may supply technical capabilities, but they must not independently select the active Goal or next Intent; only the Case ledger's `Goal / 6-Band VoI Frontier / Intent` chain owns task state and next-step selection.
+
+- **Single-Tree Release Binding**: The installed release lives at `{{INSTALL_ROOT}}`; the `holmes-plugin` `stdio` MCP server MUST execute that exact tree's `{{INSTALL_ROOT}}/core/mcp_server.py` (version `{{PLUGIN_VERSION}}`). Never mix a project checkout with a global MCP server; treat `VERSION_LOCK_MISMATCH` as a hard stop.
+- **Compaction-Proof Recovery**: Chat history and compaction summaries are hints, never Case state. Before the first external target action—and immediately after compaction, resume, history gap, or any state uncertainty—read `{{INSTALL_ROOT}}/SKILL.md` and call `holmes_case(action="attach")` or `holmes_case(action="anchor")` (passing `known_revision` when available). On `RESUME_REQUIRED`, obey the returned `AnchorView` and frontier strictly; never re-open/re-init an existing Case to recover.
+- **Independent Blind Verification**: Before treating any candidate finding as verified, call `holmes_finding(action="blind_bundle")` and evaluate the de-narrativized evidence in a clean verification pass (`!tier1_passed` must never be marked `verified`).
+
+This global rule is only a compaction-resistant bootstrap; `{{INSTALL_ROOT}}/SKILL.md` is the sole methodology authority and must not be duplicated here.
